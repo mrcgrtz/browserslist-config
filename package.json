@@ -18,7 +18,16 @@
   "files": [
     "index.js"
   ],
+  "engines": {
+    "node": ">=26"
+  },
+  "peerDependencies": {
+    "browserslist": ">=4.26.0"
+  },
   "scripts": {
     "test": "node --test"
+  },
+  "devDependencies": {
+    "browserslist": "^4.30.0"
   }
 }

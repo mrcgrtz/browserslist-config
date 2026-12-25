@@ -1,7 +1,7 @@
 # browserslist-config-mrcgrtz
 
 [![test](https://github.com/mrcgrtz/browserslist-config/actions/workflows/test.yml/badge.svg)](https://github.com/mrcgrtz/browserslist-config/actions/workflows/test.yml)
-[![license](https://img.shields.io/npm/l/browserslist-config-mrcgrtz)](./LICENSE)
+[![license](https://img.shields.io/npm/l/browserslist-config-mrcgrtz)](./LICENSE.md)
 [![npm version](https://img.shields.io/npm/v/browserslist-config-mrcgrtz)](https://www.npmjs.com/package/browserslist-config-mrcgrtz)
 [![npm downloads](https://img.shields.io/npm/dt/browserslist-config-mrcgrtz)](https://www.npmjs.com/package/browserslist-config-mrcgrtz)
 
@@ -28,7 +28,7 @@ index 2ecef3d..260838f 100644
 +++ b/package.json
 @@ -5,6 +5,7 @@
    "keywords": [
-     "prettier"
+     "website"
    ],
 +  "browserslist": "extends browserslist-config-mrcgrtz",
    "license": "MIT",
@@ -45,14 +45,21 @@ Check out the `browserslist` documentation for more info on [sharing configurati
 
 ## Target Browsers
 
-This configuration targets a solid baseline of modern, evergreen browsers. No support for Internet Explorer.
+This configuration targets browsers that support the [Baseline Widely available](https://web.dev/baseline) feature set, plus every browser with more than 0.2% usage in Germany and the current Firefox ESR. Dead browsers, Internet Explorer and Opera Mini are excluded.
 
 ```text
-last 2 versions
-> 0.5% in DE
+baseline widely available
+> 0.2% in DE
 Firefox ESR
 not dead
+not op_mini all
 ```
+
+* `Firefox ESR` is currently already part of Baseline Widely available, but is kept explicitly so enterprise users stay covered regardless of release timing.
+* Opera Mini is excluded because it supports almost no modern CSS or JavaScript features and would cause linters to flag nearly everything.
+* The tests make sure the resolved list covers at least 90% of users in Germany.
+
+Requires `browserslist` 4.26.0 or newer (for the `baseline` query).
 
 To inspect the resolved list, run:
 

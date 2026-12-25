@@ -1,6 +1,7 @@
 module.exports = [
-	"last 2 versions",
-	"> 0.5% in DE",
+	"baseline widely available",
+	"> 0.2% in DE",
 	"Firefox ESR",
 	"not dead",
+	"not op_mini all",
 ];
